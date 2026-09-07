@@ -5,7 +5,7 @@
 <title>LP Dashboard — Unikatko RS</title>
 <style>
 :root{--ink:#15181c;--mut:#6b7480;--line:#e4e7ea;--acc:#0d6b6e;--bg:#f6f7f8}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);
+*{box-sizing:border-box}[hidden]{display:none!important}body{margin:0;background:var(--bg);color:var(--ink);
  font:15px/1.5 -apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}
 .wrap{max-width:1040px;margin:0 auto;padding:20px 16px 60px}
 h1{font-size:24px;margin:0 0 4px}
@@ -118,14 +118,14 @@ footer{color:var(--mut);font-size:12px;margin-top:24px;text-align:center}
 }
 </style></head><body><div class="wrap">
 <h1>LP Dashboard — Unikatko RS</h1>
-<nav class="mbar" aria-label="Country"><span class="ml">Country</span><span class="chip on">Serbia <span class="n">26</span></span><a class="chip link" href="https://eu.unikatko.com/dashboard/#sk">Slovakia ↗</a><a class="chip link" href="https://eu.unikatko.com/dashboard/#hu">Hungary ↗</a><a class="chip link" href="https://eu.unikatko.com/dashboard/#cz">Czechia ↗</a></nav>
+<nav class="mbar" id="mbar" aria-label="Country"><span class="ml">Country</span><button class="chip on" data-market="rs">Serbia <span class="n">26</span></button><button class="chip" data-market="sk">Slovakia <span class="n">2</span></button><button class="chip" data-market="hu">Hungary <span class="n">2</span></button><button class="chip" data-market="cz">Czechia <span class="n">2</span></button></nav>
 <p class="lead">All generated landing pages, Shopify products and current pricing.
-Prices are in RSD, as charged at checkout. Brand names are ours and stay as-is;
-the landing pages themselves remain in Serbian.</p>
+Serbia opens by default; pick a country above to see that market’s pages. Prices are in each market’s own currency, as charged at checkout. Brand names are ours and stay as-is;
+each page is written in its market’s own language.</p>
 <div class="note-caveat"><b>About notes:</b> notes are stored locally in this browser
 (localStorage) and are <b>not shared</b> with anyone else.</div>
 
-  <article class="card">
+  <article class="card" data-market="rs">
     <div class="body">
       <header><h2>LIMKA</h2><span class="sub">Magnetic earrings</span></header>
       <div class="grid">
@@ -153,7 +153,7 @@ the landing pages themselves remain in Serbian.</p>
     </a>
   </article>
 
-  <article class="card">
+  <article class="card" data-market="rs">
     <div class="body">
       <header><h2>SUVO</h2><span class="sub">Antiperspirant stick — 9 scents</span></header>
       <div class="grid">
@@ -181,7 +181,7 @@ the landing pages themselves remain in Serbian.</p>
     </a>
   </article>
 
-  <article class="card">
+  <article class="card" data-market="rs">
     <div class="body">
       <header><h2>LOKNA</h2><span class="sub">Heatless curling band</span></header>
       <div class="grid">
@@ -209,7 +209,7 @@ the landing pages themselves remain in Serbian.</p>
     </a>
   </article>
 
-  <article class="card">
+  <article class="card" data-market="rs">
     <div class="body">
       <header><h2>VRHUNAC</h2><span class="sub">Men’s 6-in-1 gummies (+ capsule variant)</span></header>
       <div class="grid">
@@ -237,7 +237,7 @@ the landing pages themselves remain in Serbian.</p>
     </a>
   </article>
 
-  <article class="card">
+  <article class="card" data-market="rs">
     <div class="body">
       <header><h2>TIŠINA</h2><span class="sub">Sleep earplugs</span></header>
       <div class="grid">
@@ -265,7 +265,7 @@ the landing pages themselves remain in Serbian.</p>
     </a>
   </article>
 
-  <article class="card">
+  <article class="card" data-market="rs">
     <div class="body">
       <header><h2>ŠAPICA</h2><span class="sub">Pet grooming glove wipes</span></header>
       <div class="grid">
@@ -293,7 +293,7 @@ the landing pages themselves remain in Serbian.</p>
     </a>
   </article>
 
-  <article class="card">
+  <article class="card" data-market="rs">
     <div class="body">
       <header><h2>PLAVICA</h2><span class="sub">Butterfly-pea herbal tea</span></header>
       <div class="grid">
@@ -321,7 +321,7 @@ the landing pages themselves remain in Serbian.</p>
     </a>
   </article>
 
-  <article class="card">
+  <article class="card" data-market="rs">
     <div class="body">
       <header><h2>NIJANSA</h2><span class="sub">Colour shampoo for greys</span></header>
       <div class="grid">
@@ -349,7 +349,7 @@ the landing pages themselves remain in Serbian.</p>
     </a>
   </article>
 
-  <article class="card">
+  <article class="card" data-market="rs">
     <div class="body">
       <header><h2>SMIRAJ</h2><span class="sub">Adjustable magnetic ring</span></header>
       <div class="grid">
@@ -377,7 +377,7 @@ the landing pages themselves remain in Serbian.</p>
     </a>
   </article>
 
-  <article class="card">
+  <article class="card" data-market="rs">
     <div class="body">
       <header><h2>LEDNIK</h2><span class="sub">Anti-sweat shoe insoles</span></header>
       <div class="grid">
@@ -405,7 +405,7 @@ the landing pages themselves remain in Serbian.</p>
     </a>
   </article>
 
-  <article class="card">
+  <article class="card" data-market="rs">
     <div class="body">
       <header><h2>POGLED</h2><span class="sub">LED trifold self-haircut mirror</span></header>
       <div class="grid">
@@ -433,7 +433,7 @@ the landing pages themselves remain in Serbian.</p>
     </a>
   </article>
 
-  <article class="card">
+  <article class="card" data-market="rs">
     <div class="body">
       <header><h2>LUTALICA</h2><span class="sub">3-in-1 dog travel water bottle</span></header>
       <div class="grid">
@@ -461,7 +461,7 @@ the landing pages themselves remain in Serbian.</p>
     </a>
   </article>
 
-  <article class="card">
+  <article class="card" data-market="rs">
     <div class="body">
       <header><h2>JASNO</h2><span class="sub">Dual-sided glasses cleaner</span></header>
       <div class="grid">
@@ -489,7 +489,7 @@ the landing pages themselves remain in Serbian.</p>
     </a>
   </article>
 
-  <article class="card">
+  <article class="card" data-market="rs">
     <div class="body">
       <header><h2>SUNCOKRET</h2><span class="sub">Portable solar phone charger</span></header>
       <div class="grid">
@@ -517,7 +517,7 @@ the landing pages themselves remain in Serbian.</p>
     </a>
   </article>
 
-  <article class="card">
+  <article class="card" data-market="rs">
     <div class="body">
       <header><h2>VRELO</h2><span class="sub">1 L vacuum thermos flask</span></header>
       <div class="grid">
@@ -545,7 +545,7 @@ the landing pages themselves remain in Serbian.</p>
     </a>
   </article>
 
-  <article class="card">
+  <article class="card" data-market="rs">
     <div class="body">
       <header><h2>POKLOPKO</h2><span class="sub">3-piece silicone lid set</span></header>
       <div class="grid">
@@ -573,7 +573,7 @@ the landing pages themselves remain in Serbian.</p>
     </a>
   </article>
 
-  <article class="card">
+  <article class="card" data-market="rs">
     <div class="body">
       <header><h2>BUDNIK</h2><span class="sub">Silent vibrating wrist alarm</span></header>
       <div class="grid">
@@ -601,7 +601,7 @@ the landing pages themselves remain in Serbian.</p>
     </a>
   </article>
 
-  <article class="card">
+  <article class="card" data-market="rs">
     <div class="body">
       <header><h2>SANKO</h2><span class="sub">Night-time chocolate with melatonin</span></header>
       <div class="grid">
@@ -629,7 +629,7 @@ the landing pages themselves remain in Serbian.</p>
     </a>
   </article>
 
-  <article class="card">
+  <article class="card" data-market="rs">
     <div class="body">
       <header><h2>GLATKO</h2><span class="sub">Body exfoliating glove</span></header>
       <div class="grid">
@@ -657,7 +657,7 @@ the landing pages themselves remain in Serbian.</p>
     </a>
   </article>
 
-  <article class="card">
+  <article class="card" data-market="rs">
     <div class="body">
       <header><h2>SJAJ</h2><span class="sub">Dishwasher detergent tablets, 3-in-1</span></header>
       <div class="grid">
@@ -685,7 +685,7 @@ the landing pages themselves remain in Serbian.</p>
     </a>
   </article>
 
-  <article class="card">
+  <article class="card" data-market="rs">
     <div class="body">
       <header><h2>BISTRO</h2><span class="sub">Toilet-tank cleaner insert</span></header>
       <div class="grid">
@@ -713,7 +713,7 @@ the landing pages themselves remain in Serbian.</p>
     </a>
   </article>
 
-  <article class="card">
+  <article class="card" data-market="rs">
     <div class="body">
       <header><h2>TOPLIN</h2><span class="sub">Thermal fleece insoles for winter boots</span></header>
       <div class="grid">
@@ -741,7 +741,7 @@ the landing pages themselves remain in Serbian.</p>
     </a>
   </article>
 
-  <article class="card">
+  <article class="card" data-market="rs">
     <div class="body">
       <header><h2>VITAYA</h2><span class="sub">Creatine + electrolyte drink for women, 20 sachets</span></header>
       <div class="grid">
@@ -769,7 +769,7 @@ the landing pages themselves remain in Serbian.</p>
     </a>
   </article>
 
-  <article class="card">
+  <article class="card" data-market="rs">
     <div class="body">
       <header><h2>SVILA</h2><span class="sub">Collagen drink powder, wildberry — 50 servings</span></header>
       <div class="grid">
@@ -797,7 +797,7 @@ the landing pages themselves remain in Serbian.</p>
     </a>
   </article>
 
-  <article class="card">
+  <article class="card" data-market="rs">
     <div class="body">
       <header><h2>PLIMA</h2><span class="sub">Omega-3 + vitamin D3 soft chewable pastilles — 30 per pack</span></header>
       <div class="grid">
@@ -825,7 +825,7 @@ the landing pages themselves remain in Serbian.</p>
     </a>
   </article>
 
-  <article class="card">
+  <article class="card" data-market="rs">
     <div class="body">
       <header><h2>ZORA</h2><span class="sub">Daily fibre jelly sticks (vit C, zinc, chromium) — 15 per pack</span></header>
       <div class="grid">
@@ -852,6 +852,174 @@ the landing pages themselves remain in Serbian.</p>
       <img src="https://rs.unikatko.com/zora-dnevni-zele/assets/product.jpg" alt="ZORA product photo" loading="lazy">
     </a>
   </article>
+
+  <article class="card" data-market="hu">
+    <div class="body">
+      <header><h2>VRHUNAC <span class="mkt" style="font:700 11px/1 system-ui;letter-spacing:.08em;background:#eef3ff;color:#1f4ea3;border-radius:6px;padding:3px 7px;vertical-align:middle">HUNGARY</span></h2><span class="sub">shilajit + ashwagandha gummies for men</span></header>
+      <div class="grid">
+        <div class="k">Landing pages</div>
+        <div class="v links">
+          <span class="missing">LP A — not built</span>
+          <a href="https://eu.unikatko.com/hu-vrhunac-gumice-2/" target="_blank" rel="noopener">LP B — replica ↗</a>
+          <a href="https://eu.unikatko.com/hu-vrhunac-kapsule-2/" target="_blank" rel="noopener">LP D — capsules ↗</a>
+        </div>
+        <div class="k">Shopify</div>
+        <div class="v links">
+          <a href="https://hu.unikatko.eu/products/vrhunac-gumicukor-ferfiaknak" target="_blank" rel="noopener">Storefront ↗</a>
+          <a href="https://admin.shopify.com/store/3rhpu1-ag/products/11110097650001" target="_blank" rel="noopener">Admin ↗</a>
+        </div>
+        <div class="k">Pricing</div><div class="v"><ul class="tiers"><li>1 box: <b>12 990 Ft</b></li><li>3 boxes: <b>26 070 Ft</b></li><li>5 boxes: <b>38 950 Ft</b></li></ul></div>
+        <div class="k">Colours</div><div class="v">—</div>
+        <div class="k">Note</div>
+        <div class="v"><textarea data-note="hu-vrhunac-gumice" rows="2" placeholder="Your note…"></textarea></div>
+        <div class="k">Data</div>
+        <div class="v"><button class="statbtn" data-stat="hu-vrhunac-gumice" data-brand="VRHUNAC">📊 Analytics</button></div>
+      </div>
+    </div>
+    <a class="shot" href="https://eu.unikatko.com/hu-vrhunac-gumice-2/" target="_blank" rel="noopener" title="Open LP">
+      <img src="https://eu.unikatko.com/hu-vrhunac-gumice-2/assets/hero.jpg" alt="VRHUNAC product photo" loading="lazy">
+    </a>
+  </article>
+
+  <article class="card" data-market="hu">
+    <div class="body">
+      <header><h2>VRHUNAC <span class="mkt" style="font:700 11px/1 system-ui;letter-spacing:.08em;background:#eef3ff;color:#1f4ea3;border-radius:6px;padding:3px 7px;vertical-align:middle">HUNGARY</span></h2><span class="sub">shilajit + ashwagandha capsules for men</span></header>
+      <div class="grid">
+        <div class="k">Landing pages</div>
+        <div class="v links">
+          <span class="missing">LP A — not built</span>
+          <a href="https://eu.unikatko.com/hu-vrhunac-kapsule-2/" target="_blank" rel="noopener">LP B — replica ↗</a>
+          
+        </div>
+        <div class="k">Shopify</div>
+        <div class="v links">
+          <a href="https://hu.unikatko.eu/products/vrhunac-kapszula-ferfiaknak" target="_blank" rel="noopener">Storefront ↗</a>
+          <a href="https://admin.shopify.com/store/3rhpu1-ag/products/11111193248081" target="_blank" rel="noopener">Admin ↗</a>
+        </div>
+        <div class="k">Pricing</div><div class="v"><ul class="tiers"><li>1 bottle: <b>12 990 Ft</b></li><li>3 bottles: <b>26 070 Ft</b></li><li>5 bottles: <b>38 950 Ft</b></li></ul></div>
+        <div class="k">Colours</div><div class="v">—</div>
+        <div class="k">Note</div>
+        <div class="v"><textarea data-note="hu-vrhunac-kapsule" rows="2" placeholder="Your note…"></textarea></div>
+        <div class="k">Data</div>
+        <div class="v"><button class="statbtn" data-stat="hu-vrhunac-kapsule" data-brand="VRHUNAC">📊 Analytics</button></div>
+      </div>
+    </div>
+    <a class="shot" href="https://eu.unikatko.com/hu-vrhunac-kapsule-2/" target="_blank" rel="noopener" title="Open LP">
+      <img src="https://eu.unikatko.com/hu-vrhunac-kapsule-2/assets/hero.jpg" alt="VRHUNAC product photo" loading="lazy">
+    </a>
+  </article>
+
+  <article class="card" data-market="cz">
+    <div class="body">
+      <header><h2>VRHUNAC <span class="mkt" style="font:700 11px/1 system-ui;letter-spacing:.08em;background:#eef3ff;color:#1f4ea3;border-radius:6px;padding:3px 7px;vertical-align:middle">CZECH</span></h2><span class="sub">shilajit + ashwagandha gummies for men</span></header>
+      <div class="grid">
+        <div class="k">Landing pages</div>
+        <div class="v links">
+          <span class="missing">LP A — not built</span>
+          <a href="https://eu.unikatko.com/cz-vrhunac-gumice-2/" target="_blank" rel="noopener">LP B — replica ↗</a>
+          <a href="https://eu.unikatko.com/cz-vrhunac-kapsule-2/" target="_blank" rel="noopener">LP D — capsules ↗</a>
+        </div>
+        <div class="k">Shopify</div>
+        <div class="v links">
+          <a href="https://cz.unikatko.eu/products/vrhunac-gumove-bonbony-pro-muze" target="_blank" rel="noopener">Storefront ↗</a>
+          <a href="https://admin.shopify.com/store/f180xe-81/products/15802644693340" target="_blank" rel="noopener">Admin ↗</a>
+        </div>
+        <div class="k">Pricing</div><div class="v"><ul class="tiers"><li>1 pack: <b>799 Kč</b> + shipping</li><li>3 packs: <b>1 647 Kč</b></li><li>5 packs: <b>2 495 Kč</b></li></ul></div>
+        <div class="k">Colours</div><div class="v">—</div>
+        <div class="k">Note</div>
+        <div class="v"><textarea data-note="cz-vrhunac-gumice" rows="2" placeholder="Your note…"></textarea></div>
+        <div class="k">Data</div>
+        <div class="v"><button class="statbtn" data-stat="cz-vrhunac-gumice" data-brand="VRHUNAC">📊 Analytics</button></div>
+      </div>
+    </div>
+    <a class="shot" href="https://eu.unikatko.com/cz-vrhunac-gumice-2/" target="_blank" rel="noopener" title="Open LP">
+      <img src="https://eu.unikatko.com/cz-vrhunac-gumice-2/assets/hero.jpg" alt="VRHUNAC product photo" loading="lazy">
+    </a>
+  </article>
+
+  <article class="card" data-market="cz">
+    <div class="body">
+      <header><h2>VRHUNAC <span class="mkt" style="font:700 11px/1 system-ui;letter-spacing:.08em;background:#eef3ff;color:#1f4ea3;border-radius:6px;padding:3px 7px;vertical-align:middle">CZECH</span></h2><span class="sub">shilajit + ashwagandha capsules for men</span></header>
+      <div class="grid">
+        <div class="k">Landing pages</div>
+        <div class="v links">
+          <span class="missing">LP A — not built</span>
+          <a href="https://eu.unikatko.com/cz-vrhunac-kapsule-2/" target="_blank" rel="noopener">LP B — replica ↗</a>
+          
+        </div>
+        <div class="k">Shopify</div>
+        <div class="v links">
+          <a href="https://cz.unikatko.eu/products/vrhunac-kapsle-pro-muze" target="_blank" rel="noopener">Storefront ↗</a>
+          <a href="https://admin.shopify.com/store/f180xe-81/products/15806364942684" target="_blank" rel="noopener">Admin ↗</a>
+        </div>
+        <div class="k">Pricing</div><div class="v"><ul class="tiers"><li>1 bottle: <b>799 Kč</b> + shipping</li><li>3 bottles: <b>1 647 Kč</b></li><li>5 bottles: <b>2 495 Kč</b></li></ul></div>
+        <div class="k">Colours</div><div class="v">—</div>
+        <div class="k">Note</div>
+        <div class="v"><textarea data-note="cz-vrhunac-kapsule" rows="2" placeholder="Your note…"></textarea></div>
+        <div class="k">Data</div>
+        <div class="v"><button class="statbtn" data-stat="cz-vrhunac-kapsule" data-brand="VRHUNAC">📊 Analytics</button></div>
+      </div>
+    </div>
+    <a class="shot" href="https://eu.unikatko.com/cz-vrhunac-kapsule-2/" target="_blank" rel="noopener" title="Open LP">
+      <img src="https://eu.unikatko.com/cz-vrhunac-kapsule-2/assets/hero.jpg" alt="VRHUNAC product photo" loading="lazy">
+    </a>
+  </article>
+
+  <article class="card" data-market="sk">
+    <div class="body">
+      <header><h2>VRHUNAC <span class="mkt" style="font:700 11px/1 system-ui;letter-spacing:.08em;background:#eef3ff;color:#1f4ea3;border-radius:6px;padding:3px 7px;vertical-align:middle">SLOVAKIA</span></h2><span class="sub">shilajit + ashwagandha gummies for men</span></header>
+      <div class="grid">
+        <div class="k">Landing pages</div>
+        <div class="v links">
+          <span class="missing">LP A — not built</span>
+          <a href="https://eu.unikatko.com/sk-vrhunac-gumice-2/" target="_blank" rel="noopener">LP B — replica ↗</a>
+          <a href="https://eu.unikatko.com/sk-vrhunac-kapsule-2/" target="_blank" rel="noopener">LP D — capsules ↗</a>
+        </div>
+        <div class="k">Shopify</div>
+        <div class="v links">
+          <a href="https://sk.unikatko.eu/products/vrhunac-gumene-cukriky-pre-muzov" target="_blank" rel="noopener">Storefront ↗</a>
+          <a href="https://admin.shopify.com/store/sk-shickh-com/products/8875459575990" target="_blank" rel="noopener">Admin ↗</a>
+        </div>
+        <div class="k">Pricing</div><div class="v"><ul class="tiers"><li>1 pack: <b>34,99 €</b></li><li>3 packs: <b>68,97 €</b></li><li>5 packs: <b>104,95 €</b></li></ul></div>
+        <div class="k">Colours</div><div class="v">—</div>
+        <div class="k">Note</div>
+        <div class="v"><textarea data-note="sk-vrhunac-gumice" rows="2" placeholder="Your note…"></textarea></div>
+        <div class="k">Data</div>
+        <div class="v"><button class="statbtn" data-stat="sk-vrhunac-gumice" data-brand="VRHUNAC">📊 Analytics</button></div>
+      </div>
+    </div>
+    <a class="shot" href="https://eu.unikatko.com/sk-vrhunac-gumice-2/" target="_blank" rel="noopener" title="Open LP">
+      <img src="https://eu.unikatko.com/sk-vrhunac-gumice-2/assets/hero.jpg" alt="VRHUNAC product photo" loading="lazy">
+    </a>
+  </article>
+
+  <article class="card" data-market="sk">
+    <div class="body">
+      <header><h2>VRHUNAC <span class="mkt" style="font:700 11px/1 system-ui;letter-spacing:.08em;background:#eef3ff;color:#1f4ea3;border-radius:6px;padding:3px 7px;vertical-align:middle">SLOVAKIA</span></h2><span class="sub">shilajit + ashwagandha capsules for men</span></header>
+      <div class="grid">
+        <div class="k">Landing pages</div>
+        <div class="v links">
+          <span class="missing">LP A — not built</span>
+          <a href="https://eu.unikatko.com/sk-vrhunac-kapsule-2/" target="_blank" rel="noopener">LP B — replica ↗</a>
+          
+        </div>
+        <div class="k">Shopify</div>
+        <div class="v links">
+          <a href="https://sk.unikatko.eu/products/vrhunac-kapsuly-pre-muzov" target="_blank" rel="noopener">Storefront ↗</a>
+          <a href="https://admin.shopify.com/store/sk-shickh-com/products/8876492456118" target="_blank" rel="noopener">Admin ↗</a>
+        </div>
+        <div class="k">Pricing</div><div class="v"><ul class="tiers"><li>1 bottle: <b>34,99 €</b></li><li>3 bottles: <b>68,97 €</b></li><li>5 bottles: <b>104,95 €</b></li></ul></div>
+        <div class="k">Colours</div><div class="v">—</div>
+        <div class="k">Note</div>
+        <div class="v"><textarea data-note="sk-vrhunac-kapsule" rows="2" placeholder="Your note…"></textarea></div>
+        <div class="k">Data</div>
+        <div class="v"><button class="statbtn" data-stat="sk-vrhunac-kapsule" data-brand="VRHUNAC">📊 Analytics</button></div>
+      </div>
+    </div>
+    <a class="shot" href="https://eu.unikatko.com/sk-vrhunac-kapsule-2/" target="_blank" rel="noopener" title="Open LP">
+      <img src="https://eu.unikatko.com/sk-vrhunac-kapsule-2/assets/hero.jpg" alt="VRHUNAC product photo" loading="lazy">
+    </a>
+  </article>
 <footer>Generated from page.json configs · rs.unikatko.com</footer>
 <div id="statwrap" class="modal" hidden>
   <div class="modal-card">
@@ -863,7 +1031,7 @@ the landing pages themselves remain in Serbian.</p>
 </div>
 </div>
 <script>
-const PSTATS = {"limka-komplet": {"views": null, "engaged": null, "atc": null, "orders": 0, "units": 0, "revenue": 0, "aov": 0}, "suvo-stik": {"views": null, "engaged": null, "atc": null, "orders": 0, "units": 0, "revenue": 0, "aov": 0}, "lokna-kovrdze": {"views": null, "engaged": null, "atc": null, "orders": 0, "units": 0, "revenue": 0, "aov": 0}, "vrhunac-gumice": {"views": null, "engaged": null, "atc": null, "orders": 0, "units": 0, "revenue": 0, "aov": 0, "extras": [{"label": "LP C · variant", "slug": "vrhunac-gumice-3", "views": null, "engaged": null, "clicks": null, "clickLabel": "Add-to-cart clicks", "ctr": null}, {"label": "LP D · capsules", "slug": "vrhunac-kapsule", "views": null, "engaged": null, "clicks": null, "clickLabel": "Add-to-cart clicks", "ctr": null}]}, "tisina-cepici": {"views": null, "engaged": null, "atc": null, "orders": 0, "units": 0, "revenue": 0, "aov": 0}, "sapica-rukavice": {"views": null, "engaged": null, "atc": null, "orders": 1, "units": 1, "revenue": 4599, "aov": 4599}, "plavica-caj": {"views": null, "engaged": null, "atc": null, "orders": 0, "units": 0, "revenue": 0, "aov": 0}, "nijansa-sampon": {"views": null, "engaged": null, "atc": null, "orders": 0, "units": 0, "revenue": 0, "aov": 0}, "smiraj-prsten": {"views": null, "engaged": null, "atc": null, "orders": 0, "units": 0, "revenue": 0, "aov": 0}, "lednik-ulosci": {"views": null, "engaged": null, "atc": null, "orders": 0, "units": 0, "revenue": 0, "aov": 0}, "jasno-brisac-naocara": {"views": null, "engaged": null, "atc": null, "orders": 0, "units": 0, "revenue": 0, "aov": 0}, "suncokret-solarni-punjac": {"views": null, "engaged": null, "atc": null, "orders": 0, "units": 0, "revenue": 0, "aov": 0}, "pogled-ogledalo-za-sisanje": {"views": null, "engaged": null, "atc": null, "orders": 0, "units": 0, "revenue": 0, "aov": 0}, "lutalica-flasica-za-pse": {"views": null, "engaged": null, "atc": null, "orders": 0, "units": 0, "revenue": 0, "aov": 0}, "budnik-vibracioni-sat": {"views": null, "engaged": null, "atc": null, "orders": 0, "units": 0, "revenue": 0, "aov": 0}, "poklopko-silikonski-poklopci": {"views": null, "engaged": null, "atc": null, "orders": 0, "units": 0, "revenue": 0, "aov": 0}, "vrelo-termos-boca-1l": {"views": null, "engaged": null, "atc": null, "orders": 0, "units": 0, "revenue": 0, "aov": 0}, "sanko-cokolada-za-spavanje": {"views": null, "engaged": null, "atc": null, "orders": 0, "units": 0, "revenue": 0, "aov": 0}, "glatko-rukavica-piling": {"views": null, "engaged": null, "atc": null, "orders": 0, "units": 0, "revenue": 0, "aov": 0}, "bistro-wc-cistac": {"views": null, "engaged": null, "atc": null, "orders": 0, "units": 0, "revenue": 0, "aov": 0}, "sjaj-tablete-za-sudove": {"views": null, "engaged": null, "atc": null, "orders": 0, "units": 0, "revenue": 0, "aov": 0}, "vitaya-kreatin-napitak": {"views": null, "engaged": null, "atc": null, "orders": 0, "units": 0, "revenue": 0, "aov": 0, "extras": [{"label": "LP C · variant", "slug": "vitaya-kreatin-napitak-3", "views": null, "engaged": null, "clicks": null, "clickLabel": "Add-to-cart clicks", "ctr": null}, {"label": "LP D · variant", "slug": "vitaya-kreatin-napitak-4", "views": null, "engaged": null, "clicks": null, "clickLabel": "Add-to-cart clicks", "ctr": null}]}, "toplin-termo-ulosci": {"views": null, "engaged": null, "atc": null, "orders": 0, "units": 0, "revenue": 0, "aov": 0}, "svila-kolagen-napitak": {"views": null, "engaged": null, "atc": null, "orders": 0, "units": 0, "revenue": 0, "aov": 0, "extras": [{"label": "LP C · pre-lander", "slug": "svila-kolagen-napitak-3", "views": null, "engaged": null, "clicks": null, "clickLabel": "Clicked through", "ctr": null}, {"label": "LP D · pre-lander", "slug": "svila-kolagen-napitak-4", "views": null, "engaged": null, "clicks": null, "clickLabel": "Clicked through", "ctr": null}, {"label": "LP E · pre-lander", "slug": "svila-kolagen-napitak-5", "views": null, "engaged": null, "clicks": null, "clickLabel": "Clicked through", "ctr": null}, {"label": "LP F · variant", "slug": "svila-kolagen-napitak-6", "views": null, "engaged": null, "clicks": null, "clickLabel": "Add-to-cart clicks", "ctr": null}]}, "plima-omega-3": {"views": null, "engaged": null, "atc": null, "orders": 0, "units": 0, "revenue": 0, "aov": 0}, "zora-dnevni-zele": {"views": null, "engaged": null, "atc": null, "orders": 0, "units": 0, "revenue": 0, "aov": 0}};
+const PSTATS = {"limka-komplet": {"views": null, "engaged": null, "atc": null, "orders": 0, "units": 0, "revenue": 0, "aov": 0}, "suvo-stik": {"views": null, "engaged": null, "atc": null, "orders": 0, "units": 0, "revenue": 0, "aov": 0}, "lokna-kovrdze": {"views": null, "engaged": null, "atc": null, "orders": 0, "units": 0, "revenue": 0, "aov": 0}, "vrhunac-gumice": {"views": null, "engaged": null, "atc": null, "orders": 0, "units": 0, "revenue": 0, "aov": 0, "extras": [{"label": "LP C · variant", "slug": "vrhunac-gumice-3", "views": null, "engaged": null, "clicks": null, "clickLabel": "Add-to-cart clicks", "ctr": null}, {"label": "LP D · capsules", "slug": "vrhunac-kapsule", "views": null, "engaged": null, "clicks": null, "clickLabel": "Add-to-cart clicks", "ctr": null}]}, "tisina-cepici": {"views": null, "engaged": null, "atc": null, "orders": 0, "units": 0, "revenue": 0, "aov": 0}, "sapica-rukavice": {"views": null, "engaged": null, "atc": null, "orders": 1, "units": 1, "revenue": 4599, "aov": 4599}, "plavica-caj": {"views": null, "engaged": null, "atc": null, "orders": 0, "units": 0, "revenue": 0, "aov": 0}, "nijansa-sampon": {"views": null, "engaged": null, "atc": null, "orders": 0, "units": 0, "revenue": 0, "aov": 0}, "smiraj-prsten": {"views": null, "engaged": null, "atc": null, "orders": 0, "units": 0, "revenue": 0, "aov": 0}, "lednik-ulosci": {"views": null, "engaged": null, "atc": null, "orders": 0, "units": 0, "revenue": 0, "aov": 0}, "jasno-brisac-naocara": {"views": null, "engaged": null, "atc": null, "orders": 0, "units": 0, "revenue": 0, "aov": 0}, "suncokret-solarni-punjac": {"views": null, "engaged": null, "atc": null, "orders": 0, "units": 0, "revenue": 0, "aov": 0}, "pogled-ogledalo-za-sisanje": {"views": null, "engaged": null, "atc": null, "orders": 0, "units": 0, "revenue": 0, "aov": 0}, "lutalica-flasica-za-pse": {"views": null, "engaged": null, "atc": null, "orders": 0, "units": 0, "revenue": 0, "aov": 0}, "budnik-vibracioni-sat": {"views": null, "engaged": null, "atc": null, "orders": 0, "units": 0, "revenue": 0, "aov": 0}, "poklopko-silikonski-poklopci": {"views": null, "engaged": null, "atc": null, "orders": 0, "units": 0, "revenue": 0, "aov": 0}, "vrelo-termos-boca-1l": {"views": null, "engaged": null, "atc": null, "orders": 0, "units": 0, "revenue": 0, "aov": 0}, "sanko-cokolada-za-spavanje": {"views": null, "engaged": null, "atc": null, "orders": 0, "units": 0, "revenue": 0, "aov": 0}, "glatko-rukavica-piling": {"views": null, "engaged": null, "atc": null, "orders": 0, "units": 0, "revenue": 0, "aov": 0}, "bistro-wc-cistac": {"views": null, "engaged": null, "atc": null, "orders": 0, "units": 0, "revenue": 0, "aov": 0}, "sjaj-tablete-za-sudove": {"views": null, "engaged": null, "atc": null, "orders": 0, "units": 0, "revenue": 0, "aov": 0}, "vitaya-kreatin-napitak": {"views": null, "engaged": null, "atc": null, "orders": 0, "units": 0, "revenue": 0, "aov": 0, "extras": [{"label": "LP C · variant", "slug": "vitaya-kreatin-napitak-3", "views": null, "engaged": null, "clicks": null, "clickLabel": "Add-to-cart clicks", "ctr": null}, {"label": "LP D · variant", "slug": "vitaya-kreatin-napitak-4", "views": null, "engaged": null, "clicks": null, "clickLabel": "Add-to-cart clicks", "ctr": null}]}, "toplin-termo-ulosci": {"views": null, "engaged": null, "atc": null, "orders": 0, "units": 0, "revenue": 0, "aov": 0}, "svila-kolagen-napitak": {"views": null, "engaged": null, "atc": null, "orders": 0, "units": 0, "revenue": 0, "aov": 0, "extras": [{"label": "LP C · pre-lander", "slug": "svila-kolagen-napitak-3", "views": null, "engaged": null, "clicks": null, "clickLabel": "Clicked through", "ctr": null}, {"label": "LP D · pre-lander", "slug": "svila-kolagen-napitak-4", "views": null, "engaged": null, "clicks": null, "clickLabel": "Clicked through", "ctr": null}, {"label": "LP E · pre-lander", "slug": "svila-kolagen-napitak-5", "views": null, "engaged": null, "clicks": null, "clickLabel": "Clicked through", "ctr": null}, {"label": "LP F · variant", "slug": "svila-kolagen-napitak-6", "views": null, "engaged": null, "clicks": null, "clickLabel": "Add-to-cart clicks", "ctr": null}]}, "plima-omega-3": {"views": null, "engaged": null, "atc": null, "orders": 0, "units": 0, "revenue": 0, "aov": 0}, "zora-dnevni-zele": {"views": null, "engaged": null, "atc": null, "orders": 0, "units": 0, "revenue": 0, "aov": 0}, "cz-vrhunac-gumice": {"views": null, "engaged": null, "atc": null, "orders": 0, "units": 0, "revenue": 0, "aov": 0, "cur": "", "extras": [{"label": "LP D · capsules", "slug": "cz-vrhunac-kapsule-2", "views": null, "engaged": null, "clicks": null, "clickLabel": "Add-to-cart clicks", "ctr": null}]}, "cz-vrhunac-kapsule": {"views": null, "engaged": null, "atc": null, "orders": 0, "units": 0, "revenue": 0, "aov": 0, "cur": ""}, "hu-vrhunac-gumice": {"views": null, "engaged": null, "atc": null, "orders": 0, "units": 0, "revenue": 0, "aov": 0, "cur": "", "extras": [{"label": "LP D · capsules", "slug": "hu-vrhunac-kapsule-2", "views": null, "engaged": null, "clicks": null, "clickLabel": "Add-to-cart clicks", "ctr": null}]}, "hu-vrhunac-kapsule": {"views": null, "engaged": null, "atc": null, "orders": 0, "units": 0, "revenue": 0, "aov": 0, "cur": ""}, "sk-vrhunac-gumice": {"views": null, "engaged": null, "atc": null, "orders": 0, "units": 0, "revenue": 0, "aov": 0, "cur": "", "extras": [{"label": "LP D · capsules", "slug": "sk-vrhunac-kapsule-2", "views": null, "engaged": null, "clicks": null, "clickLabel": "Add-to-cart clicks", "ctr": null}]}, "sk-vrhunac-kapsule": {"views": null, "engaged": null, "atc": null, "orders": 0, "units": 0, "revenue": 0, "aov": 0, "cur": ""}};
 const WINDOW_D = 7;
 const fmtN = n => (n===null||n===undefined) ? '—' : String(n).replace(/\B(?=(\d{3})+(?!\d))/g,'.');
 function row(label, val, sub){
@@ -912,6 +1080,22 @@ document.getElementById('statwrap').addEventListener('click',e=>{
   if(e.target.id==='statwrap') e.target.hidden=true;});
 addEventListener('keydown',e=>{ if(e.key==='Escape') document.getElementById('statwrap').hidden=true;});
 
+const MB = document.getElementById('mbar');
+if (MB) {
+  const chips = [...MB.querySelectorAll('button.chip')];
+  const known = chips.map(c => c.dataset.market);
+  function selectMarket(m, writeHash) {
+    chips.forEach(c => c.classList.toggle('on', c.dataset.market === m));
+    document.querySelectorAll('article.card[data-market]').forEach(el => { el.hidden = el.dataset.market !== m; });
+    if (writeHash) history.replaceState(null, '', m === 'rs' ? location.pathname + location.search : '#' + m);
+  }
+  chips.forEach(c => c.addEventListener('click', () => selectMarket(c.dataset.market, true)));
+
+  let init = (location.hash || '').slice(1).toLowerCase();
+  if (!known.includes(init)) init = 'rs';
+  selectMarket(init, false);
+  addEventListener('hashchange', () => { const h = location.hash.slice(1).toLowerCase(); if (known.includes(h)) selectMarket(h, false); });
+}
 document.querySelectorAll('textarea[data-note]').forEach(t=>{
   const k='lpnote:'+t.dataset.note;
   t.value=localStorage.getItem(k)||'';
