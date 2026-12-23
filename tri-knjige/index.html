@@ -59,8 +59,12 @@ s{color:var(--soft);text-decoration-thickness:1.5px}
 .sets{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:26px}
 .set{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:12px}
 .set div{display:flex;justify-content:center;background:#fff}
-.set img{width:36%;margin:0 -3%}
-.set img:nth-child(2){z-index:1;transform:scale(1.12)}
+.set div button{width:36%;margin:0 -3%;padding:0;border:0;background:none}
+.set div button:nth-child(2){z-index:1;transform:scale(1.12)}
+.set img{width:100%}
+.set .btn{min-height:50px;padding:10px 12px;font-size:17px}
+.lnk{border:0;background:none;color:var(--red);font-weight:600;text-decoration:underline;text-underline-offset:3px;min-height:44px;padding:4px;margin:-10px 0 -8px}
+.set small{color:var(--soft);font-size:15px;text-align:center;margin-top:-4px;line-height:1.3}.set small i{font-style:normal}
 .set h3{font-size:20px;font-weight:700;line-height:1.2}
 .set p{color:var(--soft);font-size:16px;flex:1;line-height:1.4}
 .ghost{min-height:48px;border:2px solid var(--red);background:#fff;color:var(--red);border-radius:8px;font-weight:700;padding:8px 12px}
@@ -76,11 +80,16 @@ s{color:var(--soft);text-decoration-thickness:1.5px}
 .book img{mix-blend-mode:multiply;width:78%;margin:0 auto 14px;aspect-ratio:420/629;object-fit:contain}
 .book h3{font-size:19px;line-height:1.2;font-weight:700}
 .book p{color:var(--soft);font-size:16px;line-height:1.4;margin:6px 0 14px;flex:1}
-.book button{min-height:48px;border-radius:8px;border:0;background:var(--red);color:#fff;font-weight:700}
-.book button:hover{background:var(--deep)}
+.book .add{min-height:48px;position:relative;z-index:1;border-radius:8px;border:0;background:var(--red);color:#fff;font-weight:700}
+.book .add:hover{background:var(--deep)}
 .book.on{border-color:var(--red);background:var(--tint)}
-.book.on button{background:var(--ink)}
-.book[hidden]{display:none}
+.book.on .add{background:var(--ink)}
+.book[hidden],[hidden]{display:none!important}
+.inf{border:0;background:none;padding:0;color:inherit;text-align:left;font:inherit;line-height:inherit;hyphens:inherit;width:100%}
+.inf::after{content:"";position:absolute;inset:0}
+.more{display:block;margin-top:6px;color:var(--red);font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.all{display:block;margin:20px auto 0;min-width:min(320px,100%)}
+.rate{display:flex;gap:8px;align-items:baseline;margin-top:10px;font-weight:600;font-size:15.5px}.rate i{color:var(--sun);font-style:normal}
 
 .why{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:start}
 .get{list-style:none;padding:0;border-top:2px solid var(--ink)}
@@ -116,6 +125,12 @@ button.slot::after{content:"×";position:absolute;top:-7px;right:-7px;width:20px
 .bar .btn{flex:none}
 .btn[disabled]{background:#cdbfbf;cursor:default}
 dialog{border:0;border-radius:14px;max-width:460px;width:calc(100% - 32px);padding:24px;color:var(--ink)}
+#info{max-width:560px;padding:0;max-height:min(88dvh,820px);overflow:hidden}
+#info[open]{display:flex;flex-direction:column}
+#ib{overflow-y:auto;padding:22px 22px 8px;overscroll-behavior:contain}
+.ih{display:grid;grid-template-columns:minmax(0,130px) minmax(0,1fr);gap:16px;align-items:start}.ih h2{font-size:24px;line-height:1.15}.ih p{color:var(--soft);margin-top:8px}
+#ib h3{font-size:19px;margin-top:18px}#ib ul{margin:8px 0 0}#ib li{margin:5px 0}
+.ia{display:grid;gap:8px;grid-template-columns:minmax(0,1fr) auto;padding:12px 22px calc(14px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--line)}.ia .btn{margin:0!important}
 dialog::backdrop{background:rgba(30,0,0,.55)}
 dialog ul{padding-left:20px;margin:12px 0}
 dialog .btn{width:100%;margin-top:16px}
@@ -134,16 +149,23 @@ dialog .btn{width:100%;margin-top:16px}
  .chips{flex-wrap:nowrap;overflow-x:auto;margin-inline:calc(-1*max(5vw,16px));padding:3px max(5vw,16px);scrollbar-width:none}.chips::-webkit-scrollbar{display:none}.chips button{flex:none}
  .band{padding-block:34px}.lead{margin-top:8px}
 }
-@media(max-width:700px){.hero h1{font-size:clamp(29px,8.6vw,38px)}.book button{font-size:16px;line-height:1.15}}
-@media(max-width:430px){.sets{grid-template-columns:minmax(0,1fr)}.set img{width:27%}.say i{display:none}.bar .btn{padding:10px 13px;font-size:16px}}
+@media(max-width:700px){.hero h1{font-size:clamp(29px,8.6vw,38px)}.book .add{font-size:16px;line-height:1.15}}
+@media(max-width:430px){.say i{display:none}.bar .btn{padding:10px 13px;font-size:16px}}
 @media(max-width:400px){.say b{font-size:18px}.bar .btn{padding-inline:11px}}
 @media(max-width:374px){
  .bar .in{gap:8px}.slots{gap:5px}.slot{width:29px;height:46px}button.slot img{height:42px}button.slot::after{right:-5px;width:17px;height:17px;font-size:13px;line-height:16px}
- .say b{font-size:17px}.say span{font-size:13px}.book{padding:10px}.book h3{font-size:16px}.book button{padding:6px}
+ .say b{font-size:17px}.say span{font-size:13px}.book{padding:10px}.book h3{font-size:16px}.book .add{padding:6px}
 }
 @media(max-width:700px) and (max-height:600px){.hero p{font-size:17px;margin:8px 0 12px}.hero small{margin-top:8px}.fan{max-width:26svh}.timer{padding-block:4px;font-size:15px}.timer b{font-size:16px}.top{padding-block:5px;font-size:14px}}
 @media(max-height:480px){.bar{padding-block:6px}.slot{height:44px;width:32px}button.slot img{height:40px}.bar .btn{min-height:44px;padding-block:6px}.fan{max-width:300px}}
 .bar{transition:transform .2s}.bar.off{transform:translateY(110%);visibility:hidden}
+@media(max-width:700px){
+ .sets{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:calc(-1*max(5vw,16px));padding:4px max(5vw,16px) 10px;scroll-padding-inline:max(5vw,16px);gap:12px;scrollbar-width:none}.sets::-webkit-scrollbar{display:none}
+ .set{flex:0 0 min(82%,330px);scroll-snap-align:start}
+ .tier{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:12px;align-items:center;padding:12px 14px}.tier .p{grid-column:2;grid-row:1/3;font-size:28px;margin:0}.tier h3{font-size:19px;grid-column:1;grid-row:1}.tier .e{grid-column:1;grid-row:2;font-size:15px}
+ .tier .n{display:none}.tier.best .n{display:block;grid-column:1/3;margin-top:10px;padding-top:10px}.tier.best .tag{grid-column:1/3;justify-self:start}.tier.best h3{grid-row:2}.tier.best .e{grid-row:3}.tier.best .p{grid-row:2/4}
+ .ih{grid-template-columns:minmax(0,96px) minmax(0,1fr)}.ih h2{font-size:21px}
+}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.bar{transition:none}}
 </style>
 <meta property="og:type" content="website"><meta property="og:title" content="Tri knjige za 2.299 RSD"><meta property="og:description" content="Jedna knjiga košta 1.499 RSD, dve 1.999 RSD, a tri 2.299 RSD. Koje, biraš ti."><meta property="og:url" content="https://rs.unikatko.com/tri-knjige/"><meta property="og:image" content="https://rs.unikatko.com/tri-knjige/assets/og.jpg">
@@ -161,6 +183,7 @@ fbq('init','1337030437202208');fbq('track','PageView');fbq('track','ViewContent'
   <p>Jedna knjiga košta 1.499 RSD, dve 1.999 RSD, a tri 2.299 RSD. Koje, biraš ti.</p>
   <a class="btn" href="#izberi">Izaberi svoje tri knjige</a>
   <small>Plaćaš tek kad ti paket stigne u ruke.</small>
+  <div class="rate"><i aria-hidden="true">★</i>93 % kupaca ocenilo je Unikatko kao izvrsno</div>
  </div>
  <div class="fan">
   <img src="assets/finance.webp" alt="Promena za uspeh" width="420" height="629">
@@ -170,7 +193,21 @@ fbq('init','1337030437202208');fbq('track','PageView');fbq('track','ViewContent'
  </div>
 </div></header>
 
-<section class="band"><div class="in">
+<section class="band tint" id="izberi"><div class="in">
+ <h2>Ne znaš koje tri? Uzmi gotov komplet.</h2>
+ <p class="lead">Klikni i odmah si na kasi. Ako ti neka knjiga ne odgovara, zameni je.</p>
+ <div class="sets" id="sets"></div>
+</div></section>
+
+<section class="band" id="sestavi"><div class="in">
+ <h2>Sastavi svoj paket</h2>
+ <p class="lead">Kombinuj kako želiš: jednu za sebe, jednu za partnera, jednu za poklon.</p>
+ <div class="chips" id="chips"></div>
+ <div class="grid" id="grid"></div>
+ <button class="ghost all" id="all" type="button"></button>
+</div></section>
+
+<section class="band tint"><div class="in">
  <h2>Što više knjiga uzmeš, to je svaka jeftinija</h2>
  <div class="tiers">
   <div class="tier"><h3>1 knjiga</h3><div class="p">1.499 RSD</div><div class="e">uobičajena cena</div><div class="n">U redu je ako ti stvarno treba samo jedna.</div></div>
@@ -180,20 +217,7 @@ fbq('init','1337030437202208');fbq('track','PageView');fbq('track','ViewContent'
  <p class="ship">Dostava je 490 RSD za ceo paket, bilo da je u njemu jedna knjiga ili tri.</p>
 </div></section>
 
-<section class="band tint"><div class="in">
- <h2>Ne znaš koje tri? Uzmi gotov komplet.</h2>
- <p class="lead">Jedan klik i sve tri su u paketu. Svaku knjigu i dalje možeš da zameniš.</p>
- <div class="sets" id="sets"></div>
-</div></section>
-
-<section class="band" id="izberi"><div class="in">
- <h2>Sastavi svoj paket</h2>
- <p class="lead">Kombinuj kako želiš: jednu za sebe, jednu za partnera, jednu za poklon.</p>
- <div class="chips" id="chips"></div>
- <div class="grid" id="grid"></div>
-</div></section>
-
-<section class="band tint"><div class="in why">
+<section class="band"><div class="in why">
  <div>
   <h2>Zašto treću knjigu možemo da damo za 300 RSD?</h2>
   <p class="lead">Zato što nas paket sa tri knjige košta skoro isto kao paket sa jednom. Kurir dolazi jednom. Kutiju pakujemo jednom. Porudžbinu obrađujemo jednom.</p>
@@ -234,6 +258,7 @@ fbq('init','1337030437202208');fbq('track','PageView');fbq('track','ViewContent'
  <div class="say" id="say" aria-live="polite"></div>
  <button class="btn" id="go" type="button">Poruči</button>
 </div></div>
+<dialog id="info" aria-labelledby="ih"><div id="ib"></div><div class="ia"><button class="btn" type="button" id="iadd"></button><button class="ghost" type="button" id="ix">Zatvori</button></div></dialog>
 <dialog id="dlg" aria-labelledby="dh"><h2 id="dh" style="font-size:26px">Pregled porudžbine</h2><div id="dt"></div><button class="btn" type="button" id="dx">Zatvori</button></dialog>
 
 <script>
@@ -243,6 +268,14 @@ const C={
  "end": null,
  "cc": "RS",
  "live": true,
+ "slug": "tri-knjige",
+ "iso": "RSD",
+ "val": [
+  0,
+  1499.0,
+  1999.0,
+  2299.0
+ ],
  "shop": "https://rs.unikatko.eu",
  "price": [
   "",
@@ -272,6 +305,10 @@ const C={
   "swap": "Zameni poslednju",
   "rm": "Ukloni",
   "gift": "Poklon: plan „Od čitanja do navike”",
+  "edit": "Zameni knjigu",
+  "more": "Šta je u knjizi",
+  "inb": "U knjizi te čeka",
+  "bonh": "Bonusi uz knjigu",
   "day": "d",
   "ended": "Ponuda je završena."
  },
@@ -337,108 +374,231 @@ const C={
    "v": 56802078621961,
    "c": "sebe",
    "t": "Disciplina koja menja sve",
-   "d": "Male dnevne odluke umesto odlaganja. Sistem koji traje."
+   "d": "Male dnevne odluke umesto odlaganja. Sistem koji traje.",
+   "in": [
+    "Potpuna kontrola: Naučite kako da kažete 'ne' stvarima koje vas sputavaju",
+    "Trajni rezultati: Saznajte zašto su male dnevne odluke moćnije od velikih preokreta",
+    "Više vremena: Uz bolju disciplinu završićete posao brže i imaćete više vremena za ono što volite",
+    "Samopouzdanje: Kada počnete da ispunjavate obećanja koja ste dali sebi, vaše samopouzdanje će porasti"
+   ],
+   "bo": [
+    "50 zdravih navika",
+    "Video vodič: Kako pobediti odlaganje za 5 minuta"
+   ]
   },
   {
    "k": "femmefatale",
    "v": 48801849344265,
    "c": "odnosi",
    "t": "Probudi svoju unutrašnju Femme Fatale",
-   "d": "Govor tela, harizma i samopouzdanje žene koju niko ne previdi."
+   "d": "Govor tela, harizma i samopouzdanje žene koju niko ne previdi.",
+   "in": [
+    "Kako zavoditi i postati želja svakog muškarca",
+    "Praktične tehnike ženskog magnetizma: govor tela i neverbalna komunikacija",
+    "Kako razviti samopouzdanje i osloboditi svoju unutrašnju Femme Fatale",
+    "Psihološke aspekte harizme i privlačnosti, te kako iskoristiti te osobine za svoje dobro",
+    "Kako ostaviti izvanredan utisak na druge"
+   ],
+   "bo": []
   },
   {
    "k": "strast",
    "v": 48636240101641,
    "c": "odnosi",
    "t": "Intimni izazovi",
-   "d": "50 ideja za parove koji žele da osveže vezu."
+   "d": "50 ideja za parove koji žele da osveže vezu.",
+   "in": [
+    "Saveti za bolju povezanost – Naučite kako da otvorite srce i pokažete emocije na dublji način",
+    "Ideje za nezaboravne trenutke – Inspirativni predlozi za romantične gestove, iznenađenja i avanture",
+    "Praktični alati za jačanje odnosa – Vežbe i zadaci koje možete raditi zajedno kako biste produbili vašu bliskost",
+    "Komunikacija bez prepreka – Otkrijte kako da razgovarate otvoreno o svojim željama, snovima i potrebama"
+   ],
+   "bo": []
   },
   {
    "k": "finance",
    "v": 48668559999241,
    "c": "sebe",
    "t": "Promena za uspeh",
-   "d": "Kako o novcu razmišljaju uspešni i šta možeš da primeniš odmah."
+   "d": "Kako o novcu razmišljaju uspešni i šta možeš da primeniš odmah.",
+   "in": [
+    "Kako da prekinete začarani krug rada za druge i postanete sopstveni šef",
+    "Načini za stvaranje pasivnih izvora prihoda koji vam omogućavaju da živite život bez brige o novcu",
+    "Strategije za kontinuirano učenje i razvoj koje će vas učiniti vrednijim na svakom koraku",
+    "Ključne tehnike koje bogati koriste da bi maksimalno iskoristili svaki minut svog dana"
+   ],
+   "bo": [
+    "Vežbe i konkretni saveti za finansijsku disciplinu"
+   ]
   },
   {
    "k": "putovanje",
    "v": 48636248326409,
    "c": "sebe",
    "t": "Putovanje",
-   "d": "30 izazova koji od običnog puta naprave uspomenu."
+   "d": "30 izazova koji od običnog puta naprave uspomenu.",
+   "in": [
+    "Planiranje putovanja bez stresa – Jasne sekcije za organizaciju vaše rute, budžeta i ključnih detalja",
+    "Prostor za uspomene – Beležite najlepše trenutke, crtajte mape i čuvajte inspirativne citate",
+    "Saveti za avanturiste – Posebni odeljci sa korisnim savetima kako da maksimalno iskoristite svoje putovanje",
+    "Inspiracija na svakom koraku – Citati i ilustracije koje će vas motivisati da istražujete svet"
+   ],
+   "bo": []
   },
   {
    "k": "brez_prepira",
    "v": 55999444713737,
    "c": "odnosi",
    "t": "Revolucionarna metoda za vezu bez svađa",
-   "d": "Od svađe do bliskosti. 28-dnevni izazov za dvoje."
+   "d": "Od svađe do bliskosti. 28-dnevni izazov za dvoje.",
+   "in": [
+    "Kako zaustaviti svađu pre nego što počne – jednom jednostavnom metodom",
+    "4 faze ponovnog povezivanja koje koriste bračni terapeuti",
+    "Komunikacione rečenice koje odmah smanjuju tenziju",
+    "Kako rešavati nesuglasice bez upadanja u lične napade",
+    "Kako slušati partnera da se oseća saslušanim"
+   ],
+   "bo": [
+    "Mini-priručnik „Rešenja za konflikt za 60 sekundi”",
+    "15 pitanja za dublje večernje razgovore",
+    "Dnevnik vašeg 28-dnevnog izazova"
+   ]
   },
   {
    "k": "pes",
    "v": 48375285022985,
    "c": "dom",
    "t": "Od divljeg do divnog",
-   "d": "Pas koji sluša i ne vuče na povocu. Program za 21 dan."
+   "d": "Pas koji sluša i ne vuče na povocu. Program za 21 dan.",
+   "in": [
+    "21 nenasilnih saveta za poslušnog i srećnog psa",
+    "Osnovne i napredne vežbe",
+    "Kontrola na povocu",
+    "Pravilna socijalizacija",
+    "Zdravlje i ishrana"
+   ],
+   "bo": [
+    "Priručnik sa savetima za različite životne situacije sa psom",
+    "Pratitelj izazova za praćenje napretka",
+    "Radna sveska sa detaljnim uputstvima za vežbe",
+    "Zabavne vežbe"
+   ]
   },
   {
    "k": "osvoji",
    "v": 48589975290121,
    "c": "odnosi",
    "t": "Kako osvojiti svaku devojku",
-   "d": "Dobar prvi utisak, opušten razgovor i samopouzdanje bez igrica."
+   "d": "Dobar prvi utisak, opušten razgovor i samopouzdanje bez igrica.",
+   "in": [
+    "Proverene Tehnike",
+    "Konkretne Strategije Kroz Svaki Korak",
+    "Izgradite Autentično Samopouzdanje",
+    "Stvarni Primeri: Dobijte uvide kroz primere i scenarije koji vam pomažu da primenite principe u stvarnim situacijama"
+   ],
+   "bo": [
+    "5 Najčešćih Grešaka Koje Muškarci Prave Prilikom Prilaska Ženama",
+    "Audio Vodič za Podizanje Samopouzdanja",
+    "Vodič za Započinjanje Razgovora"
+   ]
   },
   {
    "k": "supruga",
    "v": 48590113669385,
    "c": "odnosi",
    "t": "Kako postati srećna i zadovoljna supruga",
-   "d": "Pronađi sebe među obavezama i vrati toplinu u vezu."
+   "d": "Pronađi sebe među obavezama i vrati toplinu u vezu.",
+   "in": [
+    "Provereni saveti za samopouzdanje",
+    "Praktični saveti za srećniji brak",
+    "Jednostavni koraci za smanjenje stresa",
+    "Inspirativni primeri i vežbe",
+    "Oslobađanje od osećaja nesavršenosti"
+   ],
+   "bo": [
+    "Audio vodič za meditaciju i opuštanje",
+    "Dnevnik zahvalnosti",
+    "Vodič za romantične večeri sa partnerom"
+   ]
   },
   {
    "k": "fitnes",
    "v": 48740805312777,
    "c": "dom",
    "t": "Fitnes plan za sve",
-   "d": "Vežbe kod kuće, 30 minuta dnevno, bez tegova i teretane."
+   "d": "Vežbe kod kuće, 30 minuta dnevno, bez tegova i teretane.",
+   "in": [
+    "Efikasne vežbe koje ne zahtevaju nikakvu opremu – koristi sopstvenu telesnu težinu za maksimalne rezultate",
+    "Kratke i intenzivne rutine koje ti štede vreme, ali daju iste efekte kao sati provedeni u teretani",
+    "Kako da sagorevaš kalorije i oblikuješ telo iz udobnosti svog doma",
+    "Jednostavne tehnike za povećanje snage, fleksibilnosti i izdržljivosti"
+   ],
+   "bo": [
+    "Detaljan plan treninga za 4 nedelje",
+    "Saveti za motivaciju i doslednost kod kuće",
+    "Stranice za praćenje napretka i beleške o ishrani!"
+   ]
   },
   {
    "k": "uspavanka",
    "v": 48785699537161,
    "c": "dom",
    "t": "Tajna noćnog mira uz metod uspavanke",
-   "d": "Korak po korak do bebe koja mirnije spava, i roditelja koji spavaju."
+   "d": "Korak po korak do bebe koja mirnije spava, i roditelja koji spavaju.",
+   "in": [
+    "Razumete jedinstvene potrebe sna vaše bebe",
+    "Stvorite savršeno okruženje za spavanje i uvedete umirujuće rutine",
+    "Naučite tehnike za blago odvikavanje od noćnog hranjenja i kako da prepoznate signale umora",
+    "Kako prilagoditi rutine sna prema specifičnim potrebama vašeg deteta",
+    "Koji su najvažniji koraci za stvaranje idealnog okruženja za spavanje"
+   ],
+   "bo": [
+    "Od haosa do rutine: raspored sna koji funkcioniše",
+    "Tehnike umirenja za prve mesece",
+    "Vodič za blago noćno odvikavanje"
+   ]
   },
   {
    "k": "magija",
    "v": 48618321248521,
    "c": "sebe",
    "t": "Moć crne magije",
-   "d": "Putovanje kroz više sile, horoskop i skrivene energije."
+   "d": "Putovanje kroz više sile, horoskop i skrivene energije.",
+   "in": [
+    "Razumete skrivene energije koje oblikuju vaš život i kako da ih usmerite u svoju korist",
+    "Provalite mistične kodove horoskopa i zvezda koji otkrivaju vašu sudbinu",
+    "Upotrebite moć meditacije i vizualizacije za ostvarenje vaših ciljeva",
+    "Kreirate zaštitne energetske štitove protiv negativnih uticaja"
+   ],
+   "bo": [
+    "Posebna poglavlja o tehnikama za poboljšanje intuicije"
+   ]
   }
  ]
 };
 const B=C.books,$=i=>document.getElementById(i),by=k=>B.find(b=>b.k===k),src=k=>`assets/${k}.webp`,T=C.t;
 const KEY='paket-'+C.cc;
-let pick=[],cat='*';
+let pick=[],cat='*',open=false,cur='';const FEW=8;
 try{pick=JSON.parse(sessionStorage.getItem(KEY)||'[]').filter(by).slice(0,3)}catch{}
 const pre=(new URLSearchParams(location.search).get('knjiga')||'').toLowerCase();
 if(by(pre)&&!pick.includes(pre)&&pick.length<3)pick=[pre,...pick];
 
-$('sets').innerHTML=C.sets.map(([t,d,k],i)=>`<div class="set"><div>${k.map(x=>`<img src="${src(x)}" alt="${by(x).t}" width="420" height="629" loading="lazy">`).join('')}</div><h3>${t}</h3><p>${d}</p><button class="ghost" type="button" data-set="${i}">${T.all}</button></div>`).join('');
+$('sets').innerHTML=C.sets.map(([t,d,k],i)=>`<div class="set"><div>${k.map(x=>`<button type="button" data-info="${x}" aria-label="${T.more}: ${by(x).t}"><img src="${src(x)}" alt="${by(x).t}" width="420" height="629" loading="lazy"></button>`).join('')}</div><h3>${t}</h3><p>${d}</p><button class="btn" type="button" data-set="${i}">${T.all}</button><small>${T.say3}</small><button class="lnk" type="button" data-edit="${i}">${T.edit}</button></div>`).join('');
 $('chips').innerHTML=C.cats.map(([k,t])=>`<button type="button" data-cat="${k}">${t}</button>`).join('');
-$('grid').innerHTML=B.map(b=>`<article class="book" data-k="${b.k}"><img src="${src(b.k)}" alt="${b.t}" width="420" height="629" loading="lazy"><h3>${b.t}</h3><p>${b.d}</p><button type="button" data-add="${b.k}"></button></article>`).join('');
+$('grid').innerHTML=B.map(b=>`<article class="book" data-k="${b.k}"><img src="${src(b.k)}" alt="${b.t}" width="420" height="629" loading="lazy"><h3><button class="inf" type="button" data-info="${b.k}">${b.t}</button></h3><p>${b.d}<span class="more">${T.more}</span></p><button class="add" type="button" data-add="${b.k}"></button></article>`).join('');
 
 let heroSeen=true;const bar=()=>document.querySelector('.bar').classList.toggle('off',!pick.length&&heroSeen);
+const lab=k=>pick.includes(k)?T.rm:[T.add0,T.add1,T.add2,T.swap][pick.length];
 const draw=()=>{
  const n=pick.length;
  document.querySelectorAll('.book').forEach(e=>{
-  const on=pick.includes(e.dataset.k),b=by(e.dataset.k),btn=e.querySelector('button');
-  e.hidden=cat!=='*'&&b.c!==cat;e.classList.toggle('on',on);
-  btn.textContent=on?T.rm:[T.add0,T.add1,T.add2,T.swap][n];
+  const on=pick.includes(e.dataset.k),b=by(e.dataset.k),btn=e.querySelector('.add');
+  e.hidden=cat!=='*'?b.c!==cat:!open&&!on&&B.indexOf(b)>=FEW;e.classList.toggle('on',on);
+  btn.textContent=lab(e.dataset.k);
   btn.setAttribute('aria-label',btn.textContent+': '+b.t);
  });
  document.querySelectorAll('[data-cat]').forEach(e=>e.setAttribute('aria-pressed',e.dataset.cat===cat));
+ $('all').hidden=open||cat!=='*'||B.length<=FEW;
  $('slots').innerHTML=[0,1,2].map(i=>pick[i]?`<button class="slot" type="button" data-rm="${pick[i]}" aria-label="${T.rm}: ${by(pick[i]).t}"><img src="${src(pick[i])}" alt=""></button>`:`<div class="slot">${i+1}</div>`).join('');
  $('say').innerHTML=n?`<b>${C.price[n]}</b><span class="${n<3?'nudge':''}">${T['say'+n]}</span>`:`<span>${T.say0}</span>`;
  $('go').disabled=!n||(C.end&&Date.now()>=Date.parse(C.end));bar();
@@ -451,27 +611,49 @@ const tick=()=>{
  const d=Math.floor(s/86400);$('tb').textContent=(d?d+'\u00a0'+T.day+' ':'')+[s%86400/3600,s%3600/60,s%60].map(x=>z(Math.floor(x))).join(':');
 };
 const tid=C.end&&setInterval(tick,1000);if(C.end)tick();
-const toggle=k=>{pick=pick.includes(k)?pick.filter(x=>x!==k):pick.length===3?[...pick.slice(0,2),k]:[...pick,k];draw()};
+const toggle=k=>{const add=!pick.includes(k);pick=add?pick.length===3?[...pick.slice(0,2),k]:[...pick,k]:pick.filter(x=>x!==k);draw();if(add)track('AddToCart')};
+const track=e=>{try{fbq('track',e,{content_name:C.slug,content_type:'product',num_items:pick.length,value:C.val[pick.length],currency:C.iso})}catch{}};
+const cookie=n=>(document.cookie.match('(?:^|; )'+n+'=([^;]*)')||[])[1]||'';
 const url=()=>{
  const q=new URLSearchParams(location.search),n=pick.length;q.delete('knjiga');
+ const at={},id=q.get('fbclid');for(const k of ['utm_source','utm_medium','utm_campaign','utm_term','utm_content','fbclid'])at[k]=q.get(k);
+ at._fbc=cookie('_fbc')||(id?`fb.1.${Date.now()}.${id}`:'');at._fbp=cookie('_fbp');at.landing_page=location.pathname;
+ for(const k in at)if(at[k])q.set(`attributes[${k}]`,at[k]);
  if(C.code[n])q.set('discount',C.code[n]);
  q.set('attributes[Ponudba]',n===3?'3 knjige + darilo':n===2?'2 knjigi':'1 knjiga');
  return `${C.shop}/cart/${pick.map(k=>by(k).v+':1').join(',')}?${q}`;
 };
+const buy=t=>{
+ if(C.live){t.disabled=true;track('InitiateCheckout');location.href=url();setTimeout(()=>t.disabled=false,4000);return}
+ $('dt').innerHTML=`<ul>${pick.map(k=>`<li>${by(k).t}</li>`).join('')}${pick.length===3?`<li>${T.gift}</li>`:''}</ul><p>${C.total[pick.length]}</p><p class="lead">${T.draft}</p>`;
+ $('dt').dataset.url=url();$('dlg').showModal();
+};
+const info=k=>{
+ const b=by(k),l=(h,x)=>x&&x.length?`<h3>${h}</h3><ul>${x.map(s=>`<li>${s}</li>`).join('')}</ul>`:'';cur=k;
+ $('ib').innerHTML=`<div class="ih"><img src="${src(k)}" alt="" width="420" height="629"><div><h2 id="ih">${b.t}</h2><p>${b.d}</p></div></div>${l(T.inb,b.in)}${l(T.bonh,b.bo)}`;
+ $('iadd').textContent=lab(k);history.pushState({knjiga:k},'');$('info').showModal();$('ib').scrollTop=0;
+};
+const shut=()=>{if(history.state&&history.state.knjiga)history.back();else $('info').close()};
+addEventListener('popstate',()=>{if($('info').open)$('info').close()});
+$('info').addEventListener('cancel',e=>{e.preventDefault();shut()});
+$('info').addEventListener('click',e=>{if(e.target===$('info'))shut()});
+addEventListener('pageshow',e=>{if(e.persisted){document.querySelectorAll('button[disabled]').forEach(b=>b.disabled=false);draw()}});
 document.addEventListener('click',e=>{
  const t=e.target.closest('button');if(!t)return;
  const d=t.dataset;
  if(d.add)toggle(d.add);
  else if(d.rm)toggle(d.rm);
  else if(d.cat){cat=d.cat;draw()}
- else if(d.set){pick=[...C.sets[d.set][2]];draw()}
+ else if(d.info)info(d.info);
+ else if(d.set){pick=[...C.sets[d.set][2]];draw();buy(t)}
+ else if(d.edit){pick=[...C.sets[d.edit][2]];draw();$('sestavi').scrollIntoView()}
+ else if(t.id==='all'){open=true;draw()}
+ else if(t.id==='iadd'){toggle(cur);shut()}
+ else if(t.id==='ix')shut();
  else if(t.id==='dx')$('dlg').close();
- else if(t.id==='go'){
-  if(C.live){t.disabled=true;try{fbq('track','InitiateCheckout',{content_name:'tri-knjige',content_type:'product',num_items:pick.length,value:[0, 1499.0, 1999.0, 2299.0][pick.length],currency:'RSD'})}catch{}location.href=url();setTimeout(()=>t.disabled=false,4000);return}
-  $('dt').innerHTML=`<ul>${pick.map(k=>`<li>${by(k).t}</li>`).join('')}${pick.length===3?`<li>${T.gift}</li>`:''}</ul><p>${C.total[pick.length]}</p><p class="lead">${T.draft}</p>`;
-  $('dt').dataset.url=url();$('dlg').showModal();
- }
+ else if(t.id==='go')buy(t);
 });
+$('all').textContent=C.cats[0][1]+' ('+B.length+')';
 draw();
 new IntersectionObserver(e=>{heroSeen=e[0].isIntersecting;bar()}).observe(document.querySelector('.hero .btn'));
 }
